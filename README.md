@@ -18,6 +18,8 @@
 
 ## 界面预览
 
+![LoopSub 使用演示](docs/images/demo.gif)
+
 ![LoopSub 真实使用截图](docs/images/screenshot.png)
 
 > 真实使用截图：右侧本集词表以渐变浮层呈现（约占画面 2/3 高），单词、经典句混排，
