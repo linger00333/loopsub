@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>LoopSub 设置</title>
+<style>body{max-width:560px;margin:32px auto;padding:0 16px;font-family:-apple-system,"PingFang SC",sans-serif;color:#0f172a}
+h1{font-size:20px}label{display:block;font-size:13px;color:#475569;margin:14px 0 4px}
+input,select{width:100%;padding:9px 11px;border:1px solid #cbd5e1;border-radius:9px;font-size:14px;box-sizing:border-box}
+button{background:#2563eb;color:#fff;border:0;border-radius:10px;padding:11px 22px;font-size:15px;cursor:pointer;margin-top:18px}
+button.secondary{background:#e2e8f0;color:#0f172a;margin-left:8px}
+.hint{font-size:12px;color:#94a3b8;line-height:1.7;margin-top:10px}
+#status{margin-top:12px;font-size:14px}</style></head>
+<body>
+<h1>LoopSub · AI 语境释义设置</h1>
+<p class="hint">点词时，AI 会结合原句解释这个词<b>在这句话里</b>的意思、搭配和用法。
+使用你自己的 API Key（BYOK），Key 只存在本地浏览器，只发送到你填写的接口地址。
+不填 Key 也能用：点词显示离线词典释义。</p>
+<label>服务商预设</label>
+<select id="preset">
+  <option value="deepseek">DeepSeek（国内直连，便宜）</option>
+  <option value="qwen">通义千问 Qwen（阿里云百炼）</option>
+  <option value="openai">OpenAI</option>
+  <option value="ollama">Ollama 本地模型（免费，无需 Key）</option>
+  <option value="custom">自定义 OpenAI 兼容接口</option>
+</select>
+<label>接口地址 Base URL</label>
+<input id="baseUrl" placeholder="https://api.deepseek.com/v1">
+<label>模型名</label>
+<input id="model" placeholder="deepseek-chat">
+<label>API Key</label>
+<input id="apiKey" type="password" placeholder="sk-...（Ollama 可留空）">
+<div>
+  <button id="save">保存</button>
+  <button id="test" class="secondary">测试连接</button>
+</div>
+<div id="status"></div>
+<p class="hint">获取 Key：DeepSeek 在 platform.deepseek.com 创建；通义千问在阿里云百炼控制台创建；
+OpenAI 在 platform.openai.com 创建。一次点词解释约消耗几百 token，DeepSeek 价格下约几厘钱。</p>
+<script src="options.js"></script>
+</body></html>

@@ -1,0 +1,205 @@
+/* Once LoopSub has cues it owns the subtitle layer: hide YouTube's native
+   CC (opacity, not display/visibility, so the DOM-caption fallback can
+   still read its text) to avoid two overlapping subtitle lines. */
+.loopsub-hide-native .ytp-caption-window-container{opacity:0 !important;pointer-events:none !important}
+#loopsub-root{position:absolute;left:0;right:0;bottom:52px;z-index:60;display:flex;flex-direction:column;align-items:center;pointer-events:none;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+#loopsub-bar{pointer-events:auto;display:flex;gap:4px;background:rgba(15,23,42,.78);border-radius:999px;padding:4px 8px;margin-bottom:8px;backdrop-filter:blur(6px);opacity:.55;transition:opacity .15s}
+#loopsub-bar:hover{opacity:1}
+#loopsub-bar button{background:transparent;border:0;color:#cbd5e1;font-size:13px;padding:3px 10px;border-radius:999px;cursor:pointer}
+#loopsub-bar button:hover{color:#fff}
+#loopsub-bar button.active{background:#2563eb;color:#fff}
+#loopsub-bar .ls-key{font-family:inherit;font-size:10px;line-height:1;margin-left:5px;padding:1px 4px;border:1px solid rgba(255,255,255,.35);border-bottom-width:2px;border-radius:4px;background:rgba(255,255,255,.12);color:#e2e8f0;vertical-align:1px}
+.loopsub-sep{width:1px;background:rgba(255,255,255,.25);margin:4px 2px}
+#loopsub-subs{pointer-events:auto;text-align:center;max-width:88%;background:rgba(0,0,0,.55);border-radius:10px;padding:6px 16px}
+#loopsub-subs:empty{display:none}
+#loopsub-en{color:#fff;font-size:22px;line-height:1.35;font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+#loopsub-zh{color:#fde68a;font-size:17px;line-height:1.35;margin-top:2px}
+#loopsub-zh.blur{filter:blur(6px);transition:filter .15s}
+#loopsub-zh.blur:hover{filter:none}
+.loopsub-word{cursor:pointer;border-radius:4px;padding:0 1px}
+.loopsub-word:hover{background:rgba(37,99,235,.55)}
+.loopsub-word.saved{background:rgba(245,158,11,.45);box-shadow:inset 0 -2px 0 #f59e0b}
+#loopsub-card{pointer-events:auto;position:absolute;right:16px;bottom:120px;width:300px;background:#fff;color:#0f172a;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.35);padding:16px}
+.ls-card-word{font-size:24px;font-weight:700}
+.ls-phonetic{font-size:14px;color:#64748b;font-weight:400}
+.ls-speak{background:none;border:0;cursor:pointer;font-size:16px}
+.ls-card-close{position:absolute;top:8px;right:10px;background:none;border:0;cursor:pointer;color:#94a3b8}
+.ls-tags{margin:6px 0}
+.ls-tag{display:inline-block;background:#eff6ff;color:#2563eb;border:1px solid #bfdbfe;font-size:12px;border-radius:999px;padding:1px 8px;margin-right:4px}
+.ls-card-body{font-size:15px;line-height:1.6;white-space:pre-wrap}
+.ls-card-ctx{margin-top:10px;font-size:13px;color:#64748b;border-left:3px solid #e2e8f0;padding-left:8px}
+.ls-add{margin-top:14px;width:100%;background:#2563eb;color:#fff;border:0;border-radius:10px;padding:10px;font-size:15px;cursor:pointer}
+.ls-add:disabled{background:#e2e8f0;color:#64748b;cursor:default}
+#loopsub-toast{pointer-events:none;margin-top:8px;background:rgba(15,23,42,.9);color:#fff;font-size:13px;border-radius:999px;padding:5px 14px}
+.ls-ai{margin-top:10px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:10px 12px}
+.ls-ai-title{font-size:12px;font-weight:700;color:#2563eb;margin-bottom:4px}
+.ls-ai-body{font-size:14px;line-height:1.6;color:#1e3a5f}
+.ls-ai-example{margin-top:6px;color:#475569;font-size:13px}
+/* Frosted rounded bar over the burned-in subtitle area only (not a
+   full-width black band): drag to move, top edge/corner to resize. */
+#loopsub-mask{position:absolute;left:13%;bottom:3.5%;width:74%;height:16%;z-index:55;border-radius:16px;background:rgba(18,22,30,.30);border:1px solid rgba(255,255,255,.16);box-shadow:0 8px 32px rgba(0,0,0,.25);backdrop-filter:blur(20px) saturate(1.25);-webkit-backdrop-filter:blur(20px) saturate(1.25);cursor:move;touch-action:none}
+#loopsub-mask .ls-mask-top{position:absolute;left:8%;right:8%;top:-5px;height:12px;cursor:ns-resize}
+#loopsub-mask .ls-mask-corner{position:absolute;right:-5px;bottom:-5px;width:18px;height:18px;cursor:nwse-resize}
+#loopsub-mask .ls-mask-close{position:absolute;right:8px;top:6px;width:22px;height:22px;border:0;border-radius:50%;background:rgba(0,0,0,.35);color:#e2e8f0;font-size:12px;line-height:1;cursor:pointer;opacity:0;transition:opacity .15s}
+#loopsub-mask:hover .ls-mask-close{opacity:1}
+#loopsub-zh.ls-zh-pending{color:#cbd5e1;font-size:13px}
+/* Episode word-list board */
+#loopsub-panel{position:absolute;top:0;right:0;bottom:0;width:min(320px,38%);z-index:58;display:flex;flex-direction:column;background:rgba(10,12,16,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#e5e7eb;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;border-left:1px solid rgba(255,255,255,.08)}
+#loopsub-panel[hidden]{display:none}
+.ls-panel-head{padding:14px 16px 6px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.ls-panel-title{font-size:16px;font-weight:700}
+.ls-panel-progress{font-size:12px;color:#fbbf24;white-space:nowrap}
+.ls-panel-filters{display:flex;gap:6px;padding:6px 16px 10px}
+.ls-panel-filters button{flex:1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#cbd5e1;border-radius:999px;padding:4px 2px;font-size:12px;cursor:pointer}
+.ls-panel-filters button.active{background:#2563eb;border-color:#2563eb;color:#fff}
+.ls-panel-list{flex:1;overflow-y:auto;padding:0 10px 16px;scrollbar-width:thin}
+.ls-panel-row{position:relative;padding:9px 34px 9px 10px;border-radius:12px;cursor:pointer}
+.ls-panel-row:hover{background:rgba(255,255,255,.05)}
+.ls-panel-row.current{background:rgba(251,191,36,.14);box-shadow:inset 0 0 0 1px rgba(251,191,36,.35)}
+.ls-panel-row-main{display:flex;justify-content:space-between;align-items:baseline}
+.ls-panel-word{font-size:19px;font-weight:650;color:#f3f4f6}
+.ls-panel-row.current .ls-panel-word{color:#fcd34d}
+.ls-panel-count{font-size:12px;color:#9ca3af}
+.ls-panel-gloss{font-size:13px;color:#cbd5e1;margin-top:2px;line-height:1.45}
+.ls-panel-dots{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
+.ls-dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.22)}
+.ls-dot.on{background:#fbbf24}
+.ls-panel-add{position:absolute;right:8px;top:10px;width:24px;height:24px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#e5e7eb;cursor:pointer;font-size:14px;line-height:1}
+.ls-panel-add:hover{background:#2563eb}
+.ls-panel-empty{color:#9ca3af;text-align:center;padding:36px 12px;line-height:1.7;font-size:13px}
+.ls-panel-collapse{background:none;border:none;color:#9ca3af;font-size:20px;cursor:pointer;padding:0 2px;line-height:1}
+.ls-panel-expand{display:none}
+#loopsub-panel.collapsed{width:44px}
+#loopsub-panel.collapsed .ls-panel-head,#loopsub-panel.collapsed .ls-panel-tabs,#loopsub-panel.collapsed .ls-panel-filters,#loopsub-panel.collapsed .ls-panel-list{display:none}
+#loopsub-panel.collapsed .ls-panel-expand{display:flex;flex-direction:column;align-items:center;gap:10px;background:none;border:none;color:#fbbf24;font-size:18px;cursor:pointer;padding:14px 0;height:100%}
+.ls-panel-expand span{writing-mode:vertical-rl;font-size:13px;letter-spacing:3px;color:#e5e7eb}
+.ls-panel-tabs{display:flex;gap:6px;padding:2px 16px 8px}
+.ls-panel-tabs button{flex:1;background:none;border:none;border-bottom:2px solid rgba(255,255,255,.12);color:#9ca3af;padding:6px 2px;font-size:13px;cursor:pointer}
+.ls-panel-tabs button.active{color:#fcd34d;border-bottom-color:#fbbf24;font-weight:650}
+.ls-panel-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:3px}
+.ls-tag{font-size:10px;color:#93c5fd;border:1px solid rgba(147,197,253,.4);border-radius:999px;padding:0 6px;line-height:16px}
+.ls-panel-bar{height:5px;border-radius:999px;background:rgba(255,255,255,.12);margin-top:8px;overflow:hidden}
+.ls-panel-bar-fill{height:100%;width:0;background:linear-gradient(90deg,#f59e0b,#fbbf24);border-radius:999px;transition:width .4s ease}
+.ls-panel-remain{font-size:11px;color:#9ca3af;margin-top:4px}
+.ls-panel-sentence-en{font-size:14px;line-height:1.55;color:#f3f4f6}
+.ls-panel-sentence.current .ls-panel-sentence-en{color:#fcd34d}
+.ls-panel-ai{display:block;width:calc(100% - 4px);margin:2px 2px 10px;background:linear-gradient(90deg,#7c3aed,#2563eb);border:none;color:#fff;border-radius:10px;padding:9px;font-size:13px;font-weight:650;cursor:pointer}
+.ls-panel-ai:disabled{opacity:.6;cursor:wait}
+.ls-panel-reason{font-size:12px;color:#fbbf24;margin-top:3px;line-height:1.5}
+/* Board redesign: warm charcoal + tan serif, after the reference card */
+#loopsub-panel{background:rgba(23,20,17,.94);color:#ece4d4;border-left:1px solid rgba(216,180,138,.14);font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+.ls-panel-title{font-family:Georgia,"Songti SC",serif;color:#e6cf9f;letter-spacing:1px}
+.ls-panel-progress{color:#c9a86a}
+.ls-panel-tabs button{color:#a89a83;border-bottom-color:rgba(216,180,138,.15)}
+.ls-panel-tabs button.active{color:#e6cf9f;border-bottom-color:#c9a86a}
+.ls-panel-filters button{background:rgba(216,180,138,.06);border-color:rgba(216,180,138,.18);color:#cbbd9f}
+.ls-panel-filters button.active{background:#8a6d3b;border-color:#8a6d3b;color:#fff7e8}
+.ls-panel-list{padding:2px 12px 18px}
+.ls-panel-row{padding:14px 36px 14px 14px;border-radius:14px;margin-bottom:6px;background:rgba(255,248,235,.025)}
+.ls-panel-row:hover{background:rgba(255,248,235,.05)}
+.ls-panel-row.current{background:rgba(216,180,138,.13);box-shadow:inset 0 0 0 1px rgba(216,180,138,.28)}
+.ls-panel-word{font-family:Georgia,"Times New Roman",serif;font-size:24px;font-weight:700;color:#dcbd8f;letter-spacing:.2px}
+.ls-panel-row.current .ls-panel-word{color:#f0d5a3}
+.ls-panel-count{font-family:Georgia,serif;font-size:15px;color:#dcbd8f}
+.ls-panel-gloss{font-size:15px;color:#e8dfca;margin-top:5px}
+.ls-panel-tags{margin-top:5px}
+.ls-tag{color:#c9a86a;border-color:rgba(201,168,106,.35);background:rgba(201,168,106,.07)}
+.ls-panel-dots{gap:7px;margin-top:12px}
+.ls-dot{width:11px;height:11px;background:#5a554d}
+.ls-dot.on{background:#dcb98c}
+.ls-panel-remain{color:#9c8f76;font-size:12px;margin-top:7px}
+.ls-panel-add{border-color:rgba(216,180,138,.3);background:rgba(216,180,138,.08);color:#e6cf9f;top:14px;right:10px}
+.ls-panel-add:hover{background:#8a6d3b}
+.ls-panel-sentence-en{font-family:Georgia,serif;font-size:16px;color:#ece4d4}
+.ls-panel-sentence.current .ls-panel-sentence-en{color:#f0d5a3}
+.ls-panel-reason{color:#c9a86a}
+.ls-panel-ai{background:linear-gradient(90deg,#8a6d3b,#a8824a);color:#fff7e8}
+.ls-panel-bar{background:rgba(216,180,138,.15)}
+.ls-panel-bar-fill{background:linear-gradient(90deg,#b08d57,#dcb98c)}
+.ls-panel-expand{color:#dcbd8f}
+.ls-panel-expand span{color:#ece4d4}
+.ls-panel-collapse{color:#a89a83}
+.ls-panel-empty{color:#9c8f76}
+/* Position highlight: one unmistakable current row */
+.ls-panel-row{transition:background .25s ease,opacity .25s ease,box-shadow .25s ease}
+.ls-panel-row.passed{opacity:.42}
+.ls-panel-row.current-soft{background:rgba(216,180,138,.08)}
+.ls-panel-row.current{
+  background:linear-gradient(90deg,rgba(216,180,138,.30),rgba(216,180,138,.14));
+  box-shadow:inset 4px 0 0 #e8c07a,inset 0 0 0 1.5px rgba(232,192,122,.75),0 4px 18px rgba(0,0,0,.35);
+  opacity:1;
+}
+.ls-panel-row.current .ls-panel-word{color:#ffe3ab}
+.ls-panel-row.current .ls-panel-sentence-en{color:#ffe3ab}
+.ls-panel-row.current .ls-panel-count{color:#ffe3ab}
+.ls-panel-row.current::before{
+  content:"▶ 正在播";position:absolute;top:-9px;left:12px;
+  background:#e8c07a;color:#2a2113;font-size:10px;font-weight:700;
+  border-radius:999px;padding:1px 8px;letter-spacing:1px;
+}
+/* Frosted-glass board: video stays visible through it */
+#loopsub-panel{
+  background:rgba(24,20,16,.42);
+  backdrop-filter:blur(16px) saturate(1.25);
+  -webkit-backdrop-filter:blur(16px) saturate(1.25);
+  border-left:1px solid rgba(232,207,159,.22);
+  box-shadow:-12px 0 32px rgba(0,0,0,.18);
+  text-shadow:0 1px 3px rgba(0,0,0,.55);
+}
+.ls-panel-row{background:rgba(18,15,12,.30)}
+.ls-panel-row:hover{background:rgba(18,15,12,.42)}
+.ls-panel-row.current{background:linear-gradient(90deg,rgba(120,90,40,.55),rgba(120,90,40,.32))}
+.ls-panel-row.current-soft{background:rgba(120,90,40,.22)}
+.ls-panel-filters button{background:rgba(18,15,12,.35)}
+.ls-panel-ai{background:linear-gradient(90deg,rgba(138,109,59,.85),rgba(168,130,74,.85))}
+/* Reference style: no panel block at all — text over a right-edge
+   gradient that fades into the video. Also removes backdrop blur,
+   the main GPU cost over playing video. */
+#loopsub-panel{
+  width:min(350px,42%);
+  background:linear-gradient(90deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.30) 38%,rgba(0,0,0,.58) 100%);
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+  border-left:none;box-shadow:none;
+}
+#loopsub-bar{backdrop-filter:none;-webkit-backdrop-filter:none}
+.ls-panel-head,.ls-panel-tabs,.ls-panel-filters{padding-left:64px}
+.ls-panel-list{padding:2px 18px 18px 64px}
+.ls-panel-row{background:transparent;border-radius:0;margin-bottom:2px;padding:10px 52px 10px 0}
+.ls-panel-row:hover{background:rgba(255,255,255,.04)}
+.ls-panel-row.current{background:transparent;box-shadow:none}
+.ls-panel-row.current-soft{background:transparent}
+.ls-panel-word{color:#d7dce4;font-size:23px}
+.ls-panel-row.current .ls-panel-word{color:#f0d5a3}
+.ls-panel-count{position:absolute;right:2px;top:14px;color:#c8ced8}
+.ls-panel-row.current .ls-panel-count{color:#f0d5a3}
+.ls-panel-gloss{color:#aeb6c2;font-size:14px}
+.ls-panel-dots{position:absolute;right:2px;top:42px;margin-top:0;justify-content:flex-end;max-width:64px}
+.ls-dot{width:8px;height:8px;background:rgba(255,255,255,.28)}
+.ls-dot.on{background:#e8e2d4}
+.ls-panel-row.current .ls-dot.on{background:#f0d5a3}
+.ls-panel-remain{color:rgba(205,212,222,.75)}
+.ls-panel-add{right:2px;top:64px;background:transparent;border-color:rgba(255,255,255,.25);color:#d7dce4}
+.ls-panel-tags{display:none}
+.ls-panel-row.current::before{left:0;top:-4px}
+.ls-panel-sentence-en{color:#d7dce4}
+.ls-panel-bar{display:none}
+#loopsub-panel.collapsed{background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.45))}
+#loopsub-grip{cursor:grab;color:#94a3b8;padding:3px 2px 3px 6px;font-size:13px;user-select:none;touch-action:none}
+#loopsub-grip:active{cursor:grabbing;color:#fff}
+.ls-panel-ai-mini{background:transparent;border:1px solid rgba(232,207,159,.4);color:#e6cf9f;border-radius:999px;padding:2px 10px;font-size:12px;cursor:pointer}
+.ls-panel-ai-mini:hover{background:rgba(232,207,159,.15)}
+.ls-panel-head{padding-top:16px}
+/* Only ~6 rows visible, floating upper-right, clear of subtitles */
+#loopsub-panel{top:6%;bottom:auto;max-height:78%}
+.ls-panel-list{flex:none;max-height:min(600px,64vh);overflow-y:auto;
+  -webkit-mask-image:linear-gradient(180deg,#000 88%,transparent);
+  mask-image:linear-gradient(180deg,#000 88%,transparent)}
+.ls-panel-row{line-height:1.35}
+.ls-panel-word{line-height:1.25}
+.ls-panel-gloss{display:block;line-height:1.45;margin-top:2px}
+.ls-panel-remain{display:block;line-height:1.4;margin-top:2px}
+.ls-panel-row.current{border-left:3px solid #f0d5a3;padding-left:10px;margin-left:-13px}
+.ls-panel-row.current .ls-panel-gloss{color:#f3e5c8}
+/* Board occupies about two thirds of the player height */
+#loopsub-panel{top:3%;height:66%;max-height:66%;width:min(380px,40%)}
+.ls-panel-list{flex:1;max-height:none}

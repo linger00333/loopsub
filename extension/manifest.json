@@ -1,0 +1,81 @@
+{
+  "manifest_version": 3,
+  "name": "LoopSub 回声字幕",
+  "version": "0.4.6",
+  "description": "中英双语字幕学习：快捷键切换字幕模式，点词加入单词本，单词本里的词高亮复现，按遗忘规律复习。",
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "alarms",
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://translate.googleapis.com/*",
+    "https://api.mymemory.translated.net/*",
+    "https://clients5.google.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "LoopSub 单词本与复习"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "content/hook.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "shared.js",
+        "content/content.js"
+      ],
+      "css": [
+        "content/content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "data/dict.json",
+        "data/forms.json",
+        "data/phrases.json",
+        "data/idioms.json",
+        "data/common.json"
+      ],
+      "matches": [
+        "https://www.youtube.com/*"
+      ]
+    }
+  ],
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "options_page": "options.html",
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://localhost/*"
+  ],
+  "commands": {
+    "open-wordbook": {
+      "suggested_key": {
+        "default": "Alt+W"
+      },
+      "description": "打开 LoopSub 单词本"
+    }
+  }
+}

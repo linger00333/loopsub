@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>LoopSub 演示</title>
+<link rel="stylesheet" href="content/content.css">
+<style>body{margin:0;background:#0f172a;color:#e2e8f0;font-family:-apple-system,"PingFang SC",sans-serif}
+.wrap{max-width:960px;margin:24px auto;padding:0 16px}h1{font-size:20px}
+#loopsub-demo-player{position:relative;background:#000;border-radius:14px;overflow:hidden}
+video{width:100%;display:block}
+p{color:#94a3b8;line-height:1.7;font-size:14px}kbd{background:#1e293b;border:1px solid #334155;border-radius:4px;padding:0 6px}</style></head>
+<body><div class="wrap">
+<h1>LoopSub 演示视频</h1>
+<div id="loopsub-demo-player">
+  <video controls crossorigin="anonymous" src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"></video>
+</div>
+<p>播放后试试：<kbd>Z</kbd> 无字幕 <kbd>X</kbd> 英文 <kbd>V</kbd> 双语 <kbd>B</kbd> 模糊中文；
+<kbd>A</kbd>/<kbd>S</kbd>/<kbd>D</kbd> 上一句/重播/下一句；<kbd>Q</kbd> 每句自动暂停；<kbd>R</kbd> 收藏本句；<kbd>H</kbd> 遮住原有硬字幕；<kbd>W</kbd> 打开单词本；<kbd>P</kbd> 本集单词表看板。
+点字幕里任意单词看释义和考试标签，加入单词本后它会在字幕里高亮，再点显示「已加入」。
+演示字幕为内置示例句，真实使用时在 YouTube 打开带英文字幕的视频并开启 CC。</p>
+</div>
+<script>
+window.__LOOPSUB_DEMO_CUES__ = [
+  {start:1,end:5,text:"The enormous rabbit woke up in the beautiful forest."},
+  {start:5,end:9,text:"He was absolutely starving, so he went looking for breakfast."},
+  {start:9,end:14,text:"Suddenly, three mischievous rodents appeared and started to tease him."},
+  {start:14,end:19,text:"They threw apples at him and laughed at his clumsy reaction."},
+  {start:19,end:24,text:"But the rabbit was determined to teach them a lesson."},
+  {start:24,end:29,text:"He devised an elaborate plan to take revenge on the bullies."},
+  {start:29,end:34,text:"Eventually, the rodents realized they had made a terrible mistake."},
+  {start:34,end:40,text:"The forest became peaceful again, and everyone learned to respect each other."}
+];
+</script>
+<script src="shared.js"></script>
+<script src="content/content.js"></script>
+</body></html>

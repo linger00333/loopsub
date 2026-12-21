@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>LoopSub</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+<header>
+  <div class="logo">LoopSub <span>回声字幕</span></div>
+  <div id="stats"></div>
+</header>
+<nav>
+  <button data-tab="review" class="active">今日复习 <b id="due-count"></b></button>
+  <button data-tab="words">单词本</button>
+  <button data-tab="sentences">句子本</button>
+</nav>
+<main>
+  <section id="tab-review"></section>
+  <section id="tab-words" hidden>
+    <div class="toolbar">
+      <input id="search" placeholder="搜索单词…">
+      <button id="export-csv">导出 CSV</button>
+      <button id="export-anki">导出 Anki</button>
+    </div>
+    <div id="word-list"></div>
+  </section>
+  <section id="tab-sentences" hidden><div id="sentence-list"></div></section>
+</main>
+<footer>
+  <button id="open-options" style="width:100%;margin-top:6px;background:#fff;color:#2563eb;border:1px solid #bfdbfe;border-radius:10px;padding:9px;cursor:pointer;font-size:14px">⚙ AI 设置（语境释义 API Key）</button>
+  <div class="hint">在 YouTube 打开带英文字幕的视频，打开 CC 后字幕自动加载。快捷键：Z 无字幕 · X 英文 · V 双语 · B 模糊中文 · A/S/D 上一句/重播/下一句 · Q 每句暂停 · R 收藏本句 · H 遮原字幕 · W 单词本 · P 本集词表</div>
+</footer>
+<script src="../shared.js"></script>
+<script src="popup.js"></script>
+</body></html>

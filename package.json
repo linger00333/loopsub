@@ -1,0 +1,18 @@
+{
+  "name": "loopsub",
+  "version": "1.0.0",
+  "description": "中英双语字幕学习插件：看 YouTube 视频学英语，点词加入单词本，按遗忘规律复习。",
+  "main": "index.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "jsdom": "^31.3.0"
+  }
+}

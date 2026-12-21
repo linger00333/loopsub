@@ -1,0 +1,14 @@
+name = "loopsub-proxy"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+UPSTREAM_BASE = "https://api.deepseek.com/v1"
+UPSTREAM_MODEL = "deepseek-chat"
+DAILY_CAP = "200"
+
+# Secrets (set with: wrangler secret put UPSTREAM_KEY / ACCESS_TOKENS)
+# Optional rate-limit KV:
+# [[kv_namespaces]]
+# binding = "RATE_KV"
+# id = "<your-kv-id>"
