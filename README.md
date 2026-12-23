@@ -77,14 +77,18 @@ LoopSub 的定位是 **中文用户 + 学习闭环免费完整 + 操作极简**�
 
 一句话：标杆产品把存词和复习放在付费墙后，翻译插件只解决「看懂」不解决「学会」。LoopSub 把看视频到记住的整个闭环免费做完，而且是按中文学习者的习惯设计的。
 
-## 安装（开发者模式）
+## 安装（开发者模式，约 1 分钟）
 
-1. 下载本仓库（Code → Download ZIP）并解压
+1. 到 [Releases](https://github.com/linger00333/loopsub/releases/latest) 下载 `loopsub-v0.4.6-install.zip` 并解压
 2. 打开 `chrome://extensions`，开启右上角「开发者模式」
-3. 点「加载已解压的扩展程序」，选择仓库里的 `extension/` 文件夹
+3. 点「加载已解压的扩展程序」，选择刚解压出的文件夹（里面直接能看到 `manifest.json` 的那个）
 4. 打开任意带英文字幕的 YouTube 视频并开启 CC，LoopSub 自动加载
 
-升级：新代码覆盖原文件夹 → `chrome://extensions` 点 LoopSub 刷新 → 刷新视频页（单词本数据不丢）。
+注意：加载后不要删除或移动那个文件夹，Chrome 是直接从那里运行插件的；建议把它放在一个固定位置。
+
+升级：下载新版安装包，用新文件覆盖原文件夹里的文件 → `chrome://extensions` 点 LoopSub 的刷新按钮 → 刷新视频页（单词本数据不丢）。
+
+也可以下载整个仓库（Code → Download ZIP），加载其中的 `extension/` 文件夹，效果一样。
 
 ## AI 语境释义配置（可选）
 
