@@ -18,7 +18,6 @@
 
 ## 界面预览
 
-![LoopSub 使用演示](docs/images/demo.gif)
 
 ![LoopSub 真实使用截图](docs/images/screenshot.png)
 
